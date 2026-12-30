@@ -1,0 +1,753 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معلم هوشمند فارسی | پنل آموزشی</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root{
+ --bg:#071426;
+ --panel:#10233d;
+ --panel2:#142c49;
+ --cyan:#00d4ff;
+ --blue:#36a9ff;
+ --text:#f4f8ff;
+ --muted:#9eb1c9;
+ --border:rgba(255,255,255,.09);
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:'Vazirmatn',Tahoma,sans-serif;
+ min-height:100vh;
+}
+
+button,input,select,textarea{font-family:inherit}
+
+button{cursor:pointer}
+
+.app{
+ display:flex;
+ min-height:100vh;
+}
+
+.sidebar{
+ width:255px;
+ background:#091a30;
+ border-left:1px solid var(--border);
+ padding:25px 16px;
+ position:fixed;
+ right:0;
+ top:0;
+ bottom:0;
+ z-index:10;
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:8px;
+ margin-bottom:35px;
+}
+
+.logo-icon{
+ width:45px;
+ height:45px;
+ border-radius:14px;
+ background:linear-gradient(135deg,#00d4ff,#2878ff);
+ display:grid;
+ place-items:center;
+ font-size:24px;
+}
+
+.logo h2{
+ font-size:16px;
+ margin:0;
+ color:white;
+}
+
+.logo small{
+ color:var(--muted);
+ font-size:11px;
+}
+
+.menu-title{
+ color:#6f88a6;
+ font-size:11px;
+ padding:12px;
+}
+
+.nav-btn{
+ width:100%;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ border:0;
+ padding:14px;
+ margin:5px 0;
+ border-radius:12px;
+ color:#b8c9dc;
+ background:transparent;
+ text-align:right;
+ font-size:14px;
+ transition:.2s;
+}
+
+.nav-btn:hover,.nav-btn.active{
+ background:linear-gradient(90deg,rgba(0,212,255,.18),rgba(54,169,255,.08));
+ color:var(--cyan);
+}
+
+.sidebar-bottom{
+ position:absolute;
+ bottom:25px;
+ right:20px;
+ left:20px;
+ padding:16px;
+ border-radius:14px;
+ background:#102844;
+ color:var(--muted);
+ font-size:12px;
+ line-height:2;
+}
+
+.main{
+ margin-right:255px;
+ width:calc(100% - 255px);
+ padding:28px 35px;
+ max-width:1600px;
+}
+
+.topbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ margin-bottom:30px;
+}
+
+.topbar h1{
+ font-size:23px;
+ margin:0;
+}
+
+.topbar p{
+ margin:5px 0 0;
+ color:var(--muted);
+ font-size:13px;
+}
+
+.profile{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:10px 14px;
+ font-size:13px;
+}
+
+.avatar{
+ width:35px;
+ height:35px;
+ border-radius:11px;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(135deg,#00d4ff,#386bff);
+ font-size:18px;
+}
+
+.hero{
+ background:linear-gradient(120deg,#123a60,#10456b 60%,#11607b);
+ border:1px solid rgba(0,212,255,.2);
+ border-radius:22px;
+ padding:30px;
+ position:relative;
+ overflow:hidden;
+ margin-bottom:25px;
+}
+
+.hero:after{
+ content:"📚";
+ position:absolute;
+ left:35px;
+ top:20px;
+ font-size:90px;
+ opacity:.12;
+}
+
+.hero h2{
+ font-size:24px;
+ margin:0 0 10px;
+}
+
+.hero p{
+ color:#d1e8f5;
+ font-size:14px;
+ margin:0 0 20px;
+}
+
+.hero button{
+ background:var(--cyan);
+ color:#06182a;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:16px;
+ margin-bottom:25px;
+}
+
+.stat{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:20px;
+}
+
+.stat-icon{font-size:25px}
+.stat strong{
+ display:block;
+ font-size:20px;
+ margin:8px 0 3px;
+ color:var(--cyan);
+}
+.stat span{
+ color:var(--muted);
+ font-size:12px;
+}
+
+.panel{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:19px;
+ padding:24px;
+ margin-bottom:20px;
+}
+
+.panel h2{
+ margin:0 0 20px;
+ font-size:19px;
+}
+
+label{
+ display:block;
+ font-size:13px;
+ margin:15px 0 8px;
+ color:#d6e5f5;
+}
+
+input,select,textarea{
+ width:100%;
+ background:#091a30;
+ color:white;
+ border:1px solid #294463;
+ border-radius:11px;
+ padding:13px 15px;
+ font-size:14px;
+ outline:none;
+ transition:.2s;
+}
+
+input:focus,select:focus,textarea:focus{
+ border-color:var(--cyan);
+ box-shadow:0 0 0 3px rgba(0,212,255,.09);
+}
+
+select option{background:#10233d}
+textarea{min-height:120px;resize:vertical}
+
+.primary{
+ background:linear-gradient(120deg,#00d4ff,#378bff);
+ color:#071426;
+ border:0;
+ border-radius:11px;
+ padding:13px 22px;
+ font-weight:800;
+ font-size:14px;
+ transition:.2s;
+}
+
+.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+.secondary{
+ background:#203d5e;
+ color:white;
+ border:1px solid var(--border);
+ border-radius:11px;
+ padding:12px 18px;
+}
+
+.grid-two{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:16px;
+}
+
+.answer{
+ background:#091a30;
+ border:1px solid var(--border);
+ padding:18px;
+ border-radius:13px;
+ margin-top:18px;
+ white-space:pre-wrap;
+ line-height:2.1;
+ font-size:14px;
+}
+
+.hidden{display:none!important}
+
+.timer{
+ text-align:center;
+ font-size:32px;
+ font-weight:800;
+ color:var(--cyan);
+ padding:15px;
+ background:#091a30;
+ border-radius:15px;
+ margin:15px 0;
+}
+
+.question{
+ background:#091a30;
+ border:1px solid #294463;
+ border-radius:14px;
+ padding:18px;
+ margin:15px 0;
+ line-height:2;
+}
+
+.question h3{font-size:15px}
+
+.option{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:10px;
+ background:#112944;
+ border-radius:9px;
+ margin:8px 0;
+ cursor:pointer;
+}
+
+.option input{width:auto;accent-color:var(--cyan)}
+
+.report{
+ text-align:center;
+ padding:25px;
+ background:linear-gradient(145deg,#103653,#10233d);
+ border:1px solid rgba(0,212,255,.25);
+ border-radius:18px;
+ line-height:2.2;
+ white-space:pre-wrap;
+}
+
+.report h2{color:var(--cyan)}
+
+.footer{
+ text-align:center;
+ color:#7188a4;
+ padding:25px;
+ font-size:12px;
+}
+
+.mobile-menu{display:none}
+
+@media(max-width:850px){
+ .sidebar{width:220px}
+ .main{margin-right:220px;width:calc(100% - 220px);padding:20px}
+ .stats{grid-template-columns:1fr}
+}
+
+@media(max-width:650px){
+ .sidebar{
+  position:static;
+  width:100%;
+  padding:10px;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+ }
+ .logo{margin:0 auto 8px}
+ .menu-title,.sidebar-bottom{display:none}
+ .sidebar nav{display:flex;width:100%;gap:5px}
+ .nav-btn{width:auto;flex:1;justify-content:center;font-size:12px;padding:11px 5px}
+ .main{margin:0;width:100%;padding:16px}
+ .app{display:block}
+ .topbar{align-items:flex-start}
+ .topbar h1{font-size:18px}
+ .profile{font-size:11px}
+ .hero{padding:22px}
+ .hero h2{font-size:20px}
+ .grid-two{grid-template-columns:1fr}
+ .panel{padding:17px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+
+<div class="logo">
+ <div class="logo-icon">📖</div>
+ <div>
+  <h2>معلم هوشمند فارسی</h2>
+  <small>دستیار آموزشی هوشمند</small>
+ </div>
+</div>
+
+<div class="menu-title">منوی اصلی</div>
+
+<nav>
+<button class="nav-btn active" onclick="showPage('dashboard',this)">🏠 داشبورد</button>
+<button class="nav-btn" onclick="showPage('chat',this)">💬 گفت‌وگو با معلم</button>
+<button class="nav-btn" onclick="showPage('exam',this)">📝 آزمون‌ساز</button>
+</nav>
+
+<div class="sidebar-bottom">
+✨ هر روز یک قدم به موفقیت نزدیک‌تر شو!
+<br>
+نسخه آموزشی فارسی
+</div>
+
+</aside>
+
+<main class="main">
+
+<div class="topbar">
+ <div>
+  <h1 id="pageTitle">داشبورد آموزشی</h1>
+  <p>به فضای یادگیری هوشمند فارسی خوش آمدی.</p>
+ </div>
+ <div class="profile">
+  <div class="avatar">🎓</div>
+  <span>دانش‌آموز</span>
+ </div>
+</div>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+
+<div class="hero">
+ <h2>سلام، دانش‌آموز پرتلاش! 🌟</h2>
+ <p>امروز هم می‌توانی چیزهای تازه‌ای یاد بگیری. آماده‌ای؟</p>
+ <button class="primary" onclick="showPage('chat',document.querySelectorAll('.nav-btn')[1])">شروع یادگیری ←</button>
+</div>
+
+<div class="stats">
+ <div class="stat">
+  <div class="stat-icon">📚</div>
+  <strong>فارسی</strong>
+  <span>یادگیری و تمرین درس‌ها</span>
+ </div>
+ <div class="stat">
+  <div class="stat-icon">📝</div>
+  <strong>آزمون هوشمند</strong>
+  <span>چهارگزینه‌ای و تشریحی</span>
+ </div>
+ <div class="stat">
+  <div class="stat-icon">🏆</div>
+  <strong>نمره از ۲۰</strong>
+  <span>ارزیابی و کارنامه</span>
+ </div>
+</div>
+
+<div class="panel">
+ <h2>از کجا شروع کنیم؟</h2>
+ <div class="grid-two">
+  <button class="primary" onclick="showPage('chat',document.querySelectorAll('.nav-btn')[1])">💬 پرسیدن سؤال از معلم</button>
+  <button class="secondary" onclick="showPage('exam',document.querySelectorAll('.nav-btn')[2])">📝 ساخت آزمون جدید</button>
+ </div>
+</div>
+
+</section>
+
+<!-- CHAT -->
+<section id="chat" class="panel hidden">
+<h2>💬 گفت‌وگو با معلم فارسی</h2>
+
+<label>پایه تحصیلی</label>
+<select id="grade">
+<option>هفتم</option>
+<option>هشتم</option>
+<option>نهم</option>
+<option>دهم</option>
+<option>یازدهم</option>
+<option>دوازدهم</option>
+</select>
+
+<label>سؤالت را بنویس:</label>
+<textarea id="question" placeholder="مثلاً تشبیه چیست؟ با مثال توضیح بده..."></textarea>
+
+<br><br>
+<button class="primary" onclick="askTeacher()" id="askButton">ارسال سؤال ←</button>
+
+<div id="chatAnswer" class="answer hidden"></div>
+</section>
+
+<!-- EXAM -->
+<section id="exam" class="panel hidden">
+<h2>📝 مرکز آزمون هوشمند</h2>
+<p style="color:#9eb1c9;font-size:13px">آزمون اختصاصی بساز و دانش خودت را بسنج.</p>
+
+<div class="grid-two">
+ <div>
+  <label>پایه تحصیلی</label>
+  <select id="examGrade">
+   <option>هفتم</option>
+   <option>هشتم</option>
+   <option>نهم</option>
+   <option>دهم</option>
+   <option>یازدهم</option>
+   <option>دوازدهم</option>
+  </select>
+ </div>
+ <div>
+  <label>موضوع آزمون</label>
+  <input id="topic" placeholder="مثلاً آرایه‌های ادبی">
+ </div>
+</div>
+
+<div class="grid-two">
+ <div>
+  <label>نوع آزمون</label>
+  <select id="examType">
+   <option value="mcq">چهارگزینه‌ای</option>
+   <option value="written">تشریحی</option>
+   <option value="mixed">ترکیبی</option>
+  </select>
+ </div>
+ <div>
+  <label>تعداد سؤال</label>
+  <select id="count">
+   <option value="5">۵ سؤال</option>
+   <option value="10">۱۰ سؤال</option>
+   <option value="15">۱۵ سؤال</option>
+  </select>
+ </div>
+</div>
+
+<label>زمان آزمون</label>
+<select id="duration">
+ <option value="5">۵ دقیقه</option>
+ <option value="10">۱۰ دقیقه</option>
+ <option value="15">۱۵ دقیقه</option>
+ <option value="20">۲۰ دقیقه</option>
+ <option value="30">۳۰ دقیقه</option>
+</select>
+
+<br><br>
+<button class="primary" onclick="createExam()" id="createButton">✨ ساخت آزمون اختصاصی</button>
+
+<div id="examArea" class="hidden">
+ <div class="timer" id="timer">00:00</div>
+ <div id="questions"></div>
+ <button class="primary" onclick="submitExam()" id="submitButton">ثبت پاسخ‌ها و دریافت کارنامه</button>
+</div>
+
+<div id="report" class="report hidden"></div>
+</section>
+
+<div class="footer">معلم هوشمند فارسی | ساخته‌شده برای یادگیری بهتر ❤️</div>
+
+</main>
+</div>
+
+<script>
+let examData = [];
+let remaining = 0;
+let timerInterval = null;
+let examFinished = false;
+
+function showPage(page,button){
+ ["dashboard","chat","exam"].forEach(id=>{
+  document.getElementById(id).classList.toggle("hidden",id!==page);
+ });
+ document.getElementById("pageTitle").textContent={
+  dashboard:"داشبورد آموزشی",
+  chat:"گفت‌وگو با معلم",
+  exam:"آزمون هوشمند"
+ }[page];
+
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+}
+
+async function askTeacher(){
+ const question=document.getElementById("question").value.trim();
+ const grade=document.getElementById("grade").value;
+ const answer=document.getElementById("chatAnswer");
+ const button=document.getElementById("askButton");
+
+ if(!question){alert("اول سؤالت را بنویس!");return;}
+
+ button.disabled=true;
+ button.textContent="در حال دریافت پاسخ...";
+ answer.classList.remove("hidden");
+ answer.textContent="معلم در حال فکر کردن است...";
+
+ try{
+  const response=await fetch("/ask",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({question:"من دانش‌آموز پایه "+grade+" هستم. "+question})
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"خطا در دریافت پاسخ");
+  answer.textContent=data.answer;
+ }catch(error){
+  answer.textContent="خطا: "+error.message;
+ }finally{
+  button.disabled=false;
+  button.textContent="ارسال سؤال ←";
+ }
+}
+
+async function createExam(){
+ const topic=document.getElementById("topic").value.trim();
+ const type=document.getElementById("examType").value;
+ const count=Number(document.getElementById("count").value);
+ const grade=document.getElementById("examGrade").value;
+ const duration=Number(document.getElementById("duration").value);
+ const button=document.getElementById("createButton");
+
+ if(!topic){alert("موضوع آزمون را بنویس!");return;}
+
+ button.disabled=true;
+ button.textContent="در حال ساخت آزمون...";
+
+ try{
+  const response=await fetch("/create_exam",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({topic,type,count,grade})
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"ساخت آزمون ناموفق بود");
+  examData=data.questions;
+  if(!Array.isArray(examData)||examData.length===0)throw new Error("سؤالی ساخته نشد.");
+
+  renderQuestions();
+  document.getElementById("examArea").classList.remove("hidden");
+  document.getElementById("report").classList.add("hidden");
+  examFinished=false;
+  remaining=duration*60;
+  updateTimer();
+  clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+   remaining--;
+   updateTimer();
+   if(remaining<=0)submitExam();
+  },1000);
+ }catch(error){
+  alert("خطا: "+error.message);
+ }finally{
+  button.disabled=false;
+  button.textContent="✨ ساخت آزمون اختصاصی";
+ }
+}
+
+function renderQuestions(){
+ const area=document.getElementById("questions");
+ area.innerHTML="";
+
+ examData.forEach((q,i)=>{
+  const div=document.createElement("div");
+  div.className="question";
+  const title=document.createElement("h3");
+  title.textContent=(i+1)+". "+q.question;
+  div.appendChild(title);
+
+  if(q.type==="mcq"){
+   (q.options||[]).forEach((option,j)=>{
+    const label=document.createElement("label");
+    label.className="option";
+    const radio=document.createElement("input");
+    radio.type="radio";
+    radio.name="answer"+i;
+    radio.value=String(j);
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(option));
+    div.appendChild(label);
+   });
+  }else{
+   const textarea=document.createElement("textarea");
+   textarea.id="answer"+i;
+   textarea.placeholder="پاسخ خود را اینجا بنویس...";
+   div.appendChild(textarea);
+  }
+  area.appendChild(div);
+ });
+}
+
+function updateTimer(){
+ const min=Math.floor(remaining/60);
+ const sec=remaining%60;
+ document.getElementById("timer").textContent=
+  String(min).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+}
+
+async function submitExam(){
+ if(examFinished)return;
+ examFinished=true;
+ clearInterval(timerInterval);
+
+ const answers=examData.map((q,i)=>{
+  if(q.type==="mcq"){
+   const selected=document.querySelector('input[name="answer'+i+'"]:checked');
+   return selected?selected.value:"";
+  }
+  return document.getElementById("answer"+i).value.trim();
+ });
+
+ const button=document.getElementById("submitButton");
+ button.disabled=true;
+ button.textContent="در حال تصحیح پاسخ‌ها...";
+
+ try{
+  const response=await fetch("/grade_exam",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({questions:examData,answers})
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"تصحیح ناموفق بود");
+
+  const report=document.getElementById("report");
+  report.classList.remove("hidden");
+  report.innerHTML="";
+  const heading=document.createElement("h2");
+  heading.textContent="🏆 کارنامه آزمون";
+  const score=document.createElement("h1");
+  score.style.color="#00d4ff";
+  score.textContent=data.score+" از ۲۰";
+  const feedback=document.createElement("p");
+  feedback.style.whiteSpace="pre-wrap";
+  feedback.textContent=data.feedback;
+  report.append(heading,score,feedback);
+ }catch(error){
+  const report=document.getElementById("report");
+  report.classList.remove("hidden");
+  report.textContent="خطا در تصحیح: "+error.message;
+ }finally{
+  button.disabled=false;
+  button.textContent="ثبت پاسخ‌ها و دریافت کارنامه";
+ }
+}
+</script>
+</body>
+</html>
